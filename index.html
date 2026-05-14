@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahina Shamin Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: black;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+    }
+
+    /* Navbar */
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #d1d5db;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #c084fc;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 40px 60px;
+      background: linear-gradient(to bottom right, #3b0764, black, #312e81);
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .tag {
+      color: #c084fc;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: 80px;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(to right, #c084fc, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #d1d5db;
+      font-size: 22px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 32px;
+      border-radius: 18px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #a855f7, #ec4899);
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-outline {
+      border: 1px solid gray;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: black;
+    }
+
+    .profile {
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile img {
+      width: 350px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 5px solid white;
+      box-shadow: 0 0 50px rgba(168, 85, 247, 0.5);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 100px 40px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 50px;
+      margin-bottom: 70px;
+    }
+
+    /* Cards */
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      padding: 35px;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .card.tool-card {
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .card.tool-card h3 {
+      font-size: 20px;
+      margin-bottom: 0;
+    }
+
+    .card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      color: #d1d5db;
+      line-height: 1.8;
+    }
+
+    .purple {
+      color: #c084fc;
+    }
+
+    /* Skills */
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .skill-box {
+      padding: 15px 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: 0.3s;
+    }
+
+    .skill-box:hover {
+      transform: scale(1.1);
+    }
+
+    /* Certifications */
+
+    .certificate-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px 25px;
+    }
+
+    .certificate-card h3 {
+      font-size: 20px;
+      margin-bottom: 0;
+      line-height: 1.3;
+    }
+
+    .certificate-card .view-btn {
+      padding: 10px 22px;
+      font-size: 14px;
+      border-radius: 12px;
+    }
+
+    .view-btn {
+      background: linear-gradient(to right, #a855f7, #ec4899);
+      border: none;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .view-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Contact */
+
+    .contact {
+      background: linear-gradient(to right, #3b0764, black);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    /* Responsive */
+
+    @media(max-width:900px) {
+
+      .hero-container,
+      .grid-2,
+      .grid-3,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 55px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .profile img {
+        width: 280px;
+        height: 280px;
+      }
+
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo"> <span style="font-size: 16px; font-weight: normal; color: #d1d5db;">Rahina.dev</span></div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#tools">Tools</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="hero-container">
+
+      <div>
+        <h1>
+          Rahina
+          <span class="gradient-text">Shamin</span>
+        </h1>
+
+        <p>
+          CS Engineering student specializing in AI, modern web development, and enterprise solutions. Passionate about
+          digital transformation and eager to apply technical and problem-solving skills to impactful, business-driven
+          projects.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="profile">
+        <img src="profile.jpg" alt="Rahina shamin profile picture">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- About -->
+
+  <section id="about">
+    <div class="container">
+
+      <div class="grid-2">
+
+        <div class="card">
+          <h2 class="section-subtitle">About Me</h2>
+
+          <p style="text-align: justify;">
+            Computer Science undergraduate with project experience in Artificial Intelligence and a strong foundation in
+            backend development. Skilled in problem-solving with a focus on clean, efficient code and structured
+            thinking. Eager to grow in collaborative environments and build intelligent systems that solve real-world
+            problems
+          </p>
+        </div>
+
+        <div class="card" style="justify-content: space-between;">
+          <div>
+            <h2 class="section-subtitle">Education</h2>
+
+            <h3 style="margin-top: 15px; font-size: 24px;">B.E Computer Science and Engineering</h3>
+
+            <p class="purple" style="margin-top: 10px;">
+              Velammal College of Engineering and Technology
+            </p>
+          </div>
+
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <p style="font-weight: bold; font-size: 18px;">2023 - 2027</p>
+            <p style="font-weight: bold; font-size: 18px; color: #c084fc;">CGPA: 8.32</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills -->
+
+  <section id="skills">
+
+    <div class="container">
+
+      <h2 class="section-title">Skills</h2>
+
+      <div class="skills">
+        <div class="skill-box">C</div>
+        <div class="skill-box">Python</div>
+        <div class="skill-box">Java</div>
+        <div class="skill-box">Django</div>
+        <div class="skill-box">HTML</div>
+        <div class="skill-box">CSS</div>
+        <div class="skill-box">JavaScript</div>
+        <div class="skill-box">MySQL</div>
+        <div class="skill-box">PostgreSQL</div>
+        <div class="skill-box">Jupyter Notebook</div>
+        <div class="skill-box">VS Code</div>
+        <div class="skill-box">Problem-solving</div>
+        <div class="skill-box">Debugging</div>
+        <div class="skill-box">Teamwork</div>
+        <div class="skill-box">Adaptability</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Tools -->
+
+  <section id="tools">
+
+    <div class="container">
+
+      <h2 class="section-title">Tools & Platforms</h2>
+
+      <div class="grid-4">
+
+        <div class="card tool-card">
+          <h3>Django</h3>
+        </div>
+
+        <div class="card tool-card">
+          <h3>Git & GitHub</h3>
+        </div>
+
+        <div class="card tool-card">
+          <h3>MySQL</h3>
+        </div>
+
+        <div class="card tool-card">
+          <h3>PostgreSQL</h3>
+        </div>
+
+        <div class="card tool-card">
+          <h3>Jupyter Notebook</h3>
+        </div>
+
+        <div class="card tool-card">
+          <h3>Android Studio</h3>
+        </div>
+
+        <div class="card tool-card">
+          <h3>Power BI</h3>
+        </div>
+
+        <div class="card tool-card">
+          <h3>VS Code</h3>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Internship -->
+
+  <section id="internship">
+
+    <div class="container">
+
+      <h2 class="section-title">Internship Experience</h2>
+
+      <div class="grid-2">
+
+        <div class="card">
+          <h3>VINSUP Infotech Pvt. Ltd — AI Intern</h3>
+
+          <p class="purple" style="margin-bottom: 15px;">May 2025 – June 2025</p>
+
+          <p style="text-align: justify; flex-grow: 1;">
+            Worked on an AI-based project, contributing to application development and implementation. Gained hands-on
+            experience in software development and real-time system workflows.
+          </p>
+
+          <a href="cert_vinsup.png" target="_blank" style="margin-top: 20px;">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+        <div class="card">
+          <h3>POLENZO Internship — AI & IoT Trainee</h3>
+
+          <p class="purple" style="margin-bottom: 15px;">December 2024</p>
+
+          <p style="text-align: justify; flex-grow: 1;">
+            Learned fundamental concepts of Artificial Intelligence and IoT integration. Explored basic applications of
+            AI in IoT-based systems.
+          </p>
+
+          <a href="cert_polenzo.png" target="_blank" style="margin-top: 20px;">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Projects -->
+
+  <section id="projects">
+
+    <div class="container">
+
+      <h2 class="section-title">Projects</h2>
+
+      <div class="grid-2">
+
+        <div class="card">
+          <h3>AI-Based NEET Preparation System</h3>
+
+          <p style="text-align: justify; flex-grow: 1; margin-top: 10px; margin-bottom: 20px;">
+            Developed a web application to provide personalized study and practice recommendations for NEET aspirants.
+            Built backend functionality and integrated a responsive front end for seamless user interaction. Applied
+            machine learning techniques to analyze user performance and generate adaptive content suggestions.
+          </p>
+
+          <div class="skills" style="justify-content: flex-start; gap: 10px;">
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Web Development</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Machine Learning</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Backend</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Python</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>IoT-Based Smart Room Monitoring and Control System</h3>
+
+          <p style="text-align: justify; flex-grow: 1; margin-top: 10px; margin-bottom: 20px;">
+            IoT-Based Smart Room Monitoring and Control System using ESP32, DHT11, and MQ-2 sensors for real-time
+            temperature and air-quality monitoring. Implemented automated AC and exhaust fan control through relay
+            modules with a WiFi-enabled web dashboard for live monitoring and smart safety alerts.
+          </p>
+
+          <div class="skills" style="justify-content: flex-start; gap: 10px;">
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">ESP32</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">DHT11</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">MQ-2 Sensors</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Relay Modules</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">WiFi</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Web Dashboard</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>IoT-Based People Counting and Crowd Monitoring System</h3>
+
+          <p style="text-align: justify; flex-grow: 1; margin-top: 10px; margin-bottom: 20px;">
+            EagleScan is a smart surveillance solution designed to accurately count and monitor foot traffic in
+            real-time using sensors and IoT technology. Built with Arduino and integrated with Blynk, it helps optimize
+            crowd management, improve safety, and support data-driven decisions in public and private spaces.
+          </p>
+
+          <div class="skills" style="justify-content: flex-start; gap: 10px;">
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Arduino</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">IoT</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Sensors</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Blynk</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>IoT-Based Smart Parking System</h3>
+
+          <p style="text-align: justify; flex-grow: 1; margin-top: 10px; margin-bottom: 20px;">
+            An IoT-based Smart Parking System that uses sensors and internet connectivity to monitor parking spaces in
+            real time. Sensors detect whether a slot is occupied or empty and send this data to a cloud platform through
+            a microcontroller. The updated status is displayed on a mobile app or web interface, allowing users to check
+            available parking spaces easily. This system reduces traffic congestion, saves time and fuel, and improves
+            efficient parking management.
+          </p>
+
+          <div class="skills" style="justify-content: flex-start; gap: 10px;">
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">IoT</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Sensors</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Microcontroller</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Cloud Platform</div>
+            <div class="skill-box" style="padding: 8px 15px; font-size: 14px;">Mobile App</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Certifications -->
+
+  <section id="certifications">
+
+    <div class="container">
+
+      <h2 class="section-title">Certifications</h2>
+
+      <div class="grid-2">
+
+        <div class="card certificate-card">
+          <div>
+            <h3>Tata Forage – GenAI Powered Data Analytics Job Simulation</h3>
+            <p class="purple">March 2026</p>
+          </div>
+
+          <a href="certificate7.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+        <div class="card certificate-card">
+          <div>
+            <h3>Marcello Tech – Essential Python Skills: A Core Internship for Aspiring Developers</h3>
+            <p style="margin-top: 8px; font-size: 14px; color: #d1d5db; line-height: 1.5;">Completed a one-week
+              internship focused on Python programming fundamentals, problem-solving, and core development concepts for
+              aspiring software developers.</p>
+            <p class="purple" style="margin-top: 8px; font-size: 14px;">Nov 2023</p>
+          </div>
+
+          <a href="ing.jpg" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+        <div class="card certificate-card">
+          <div>
+            <h3>Microsoft – Power BI</h3>
+
+          </div>
+
+          <a href="certificate1.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+        <div class="card certificate-card">
+          <div>
+            <h3>Deloitte – Data Analytics Job Simulation</h3>
+
+          </div>
+
+          <a href="certificate2.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+        <div class="card certificate-card">
+          <div>
+            <h3>NPTEL – Cloud Computing</h3>
+
+          </div>
+
+          <a href="certificate3.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+        <div class="card certificate-card">
+          <div>
+            <h3>Cisco – Cybersecurity Essentials</h3>
+
+          </div>
+
+          <a href="certificate4.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+        <div class="card certificate-card">
+          <div>
+            <h3>NPTEL – Software Testing</h3>
+
+          </div>
+
+          <a href="certificate5.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+        <div class="card certificate-card">
+          <div>
+            <h3>Board – Data Science for Beginners</h3>
+
+          </div>
+
+          <a href="certificate6.pdf" target="_blank">
+            <button class="view-btn">View</button>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Contact -->
+
+  <section id="contact" class="contact">
+
+    <div class="container">
+
+      <h2 class="section-title">Let's Connect</h2>
+
+      <div class="contact-grid">
+
+        <div class="card">
+          <h3>Email</h3>
+          <p><a href="mailto:rahinashaminh@gmail.com">rahinashaminh@gmail.com</a></p>
+        </div>
+
+        <div class="card">
+          <h3>LinkedIn</h3>
+          <p><a href="https://www.linkedin.com/in/rahina-shamin-h-9aa3292b8"
+              target="_blank">www.linkedin.com/in/rahina-shamin-h-9aa3292b8</a></p>
+        </div>
+
+        <div class="card">
+          <h3>GitHub</h3>
+          <p><a href="https://github.com/RahinashaminH" target="_blank">https://github.com/RahinashaminH</a></p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+
+</html>
